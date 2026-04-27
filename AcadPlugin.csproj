@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="25.1.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="acmgd">
+      <HintPath>$(ACAD)\acmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="acdbmgd">
+      <HintPath>$(ACAD)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <DeployDir>$(ProjectDir)deploy</DeployDir>
+  </PropertyGroup>
+
+  <Target Name="DeployAfterBuild" AfterTargets="PostBuildEvent">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(DeployDir)\$(TargetFileName)" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(TargetDir)Microsoft.Extensions.DependencyInjection.dll" DestinationFiles="$(DeployDir)\Microsoft.Extensions.DependencyInjection.dll" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)Microsoft.Extensions.DependencyInjection.dll')" />
+    <Copy SourceFiles="$(TargetDir)Microsoft.Extensions.DependencyInjection.Abstractions.dll" DestinationFiles="$(DeployDir)\Microsoft.Extensions.DependencyInjection.Abstractions.dll" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)Microsoft.Extensions.DependencyInjection.Abstractions.dll')" />
+    <Copy SourceFiles="$(TargetDir)Microsoft.Extensions.Logging.dll" DestinationFiles="$(DeployDir)\Microsoft.Extensions.Logging.dll" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)Microsoft.Extensions.Logging.dll')" />
+    <Copy SourceFiles="$(TargetDir)Microsoft.Extensions.Logging.Abstractions.dll" DestinationFiles="$(DeployDir)\Microsoft.Extensions.Logging.Abstractions.dll" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)Microsoft.Extensions.Logging.Abstractions.dll')" />
+    <Copy SourceFiles="$(TargetDir)Microsoft.Extensions.Options.dll" DestinationFiles="$(DeployDir)\Microsoft.Extensions.Options.dll" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)Microsoft.Extensions.Options.dll')" />
+    <Copy SourceFiles="$(TargetDir)Microsoft.Extensions.Primitives.dll" DestinationFiles="$(DeployDir)\Microsoft.Extensions.Primitives.dll" SkipUnchangedFiles="false" Condition="Exists('$(TargetDir)Microsoft.Extensions.Primitives.dll')" />
+  </Target>
+
+</Project>
